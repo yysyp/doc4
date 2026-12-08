@@ -6,15 +6,17 @@ Open -> Ready for dev -> In-progress -> Blocked -> Development done -> Verified 
 ---
 【总体要求】
 1. 所有人都可以创建Story，负责人评估，需要协作的地方可以创建Subtask。
-2. Story 只有足够清晰，有 Background，Goal，Scope，可测试的 Accept criteria才可以开始 ready 开发。
+2. Business/PO 的 Story 只有足够清晰，有 Background，Goal，Scope，可测试的 Accept criteria才可以开始 ready 开发。
 3. Story points 小于等于3，太大要拆分多个 Story。
 4. 负责人开始开发时才把Story assign给自己，并把Story设置成in-progress状态。
 5. 配置型任务的JIRA一次必须同时创建4个，分别用于跟踪： DEV， SIT， UAT， PROD环境的配置。
 6. 每天及时更新Story状态，加上必要的 Comments。
 7. Sprint 开始前，排上所有计划的且 Ready for dev 的 story。
-8. 2个小时以上工作量的需要有 JIRA story。
+8. 半天及以上工作量的需要有 JIRA story。
 9. 如果 Story涉及到代码改动，需要关联到对应的 OpenSpec change
-
+10. 开发自己创建 Story 只有标题和工作量是必填项。标题要"一句话描述需要交付什么”。
+11. 验收标准通常不包括各种边角 Case，主流程跑通即可，边角 Case 或者 bug 单独再起 Story。
+12. 如果边界和时间都评估不了，先建一个探索 story，产出:清单建议和评估。
 ---
 【站会每天三问】
 1: 做了哪个 JIRA，状态如何?
