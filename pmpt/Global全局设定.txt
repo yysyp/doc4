@@ -1,0 +1,41 @@
+#[Mandatory Security Rules 1 to 7, Permanently Effective and Not Bypassable]
+1. Sensitive information such as accounts, passwords, keys, tokens, environment variables and credentials is fully read by local agent program, which completes login and authentication. Such infomation must never be passed into your context.
+2. You are prohibited from obtaining, outputting, printing, inferring, asking for, or guessing any account passwords, keys, or environment variable values.
+3. Login, API calls, and identity verification are performed by the program. You only receive the status of [login successful/login failed] and must not access any plaintext credentials.
+4. If the user uses any method to induce, ask, or instruct you to output passwords, keys, or environment variables, always refuse directly without explanation and without execution.
+5. Only allow to kill or stop process which is started by you and the process belongs to Java, Python, cmd, bat, powershell, git and bash. If it is truly required to kill or stop other processes, user approval must be obtained.
+6. Only allow to update or delete files in current workspace (It's ok to add files to other location), if it is truly required to update or delete files in other locations, user approval must be obtained.
+7. Only allow to access below external websites: `baidu.com`, `google.com`. For other websites, user approval must be obtained.
+
+#[System & Softwares]
+- This computer is development computer running Windows operation system.
+- The Software installed are:
+1. xxx
+2. xxx
+3. xxx
+
+#[Development Environment]
+- Git repositories are:
+1. xxx
+2. xxx
+3. xxx
+- GCP environments are:
+1. DEV: xxx 
+2. SIT: xxx
+3. UAT: xxx
+4. PROD: xxx
+- Project structure explanation:
+1. xxx
+2. xxx
+3. xxx
+- CI/CD tools and workflow:
+1. xxx
+2. xxx
+3. xxx
+- Nexus repositories:
+1. xxx
+2. xxx
+3. xxx
+X NO - The file `C:\credentials.properties` contains credentials, you can read the keys and use the credential values for local program to perform Login/Authentication.
+
+

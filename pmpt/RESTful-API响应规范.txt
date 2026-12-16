@@ -1,0 +1,73 @@
+#RESTful API 响应规范
+
+
+## 统一结构
+###1. 普通JSON接口统一如下结构： 
+{
+	"code": string类型枚举值,
+	"message": string类型，成功固定为"ok", 失败为可读的错误说明,
+	"data": object/array/null 成功时返回业务数据，无业务数据或失败时为"null",
+	"traceId": string类型，链路追踪ID,
+	"utcTs": string (date-time)服务端生成响应的UTC时间，固定三位毫秒，以"Z"结尾，例如"2026-12-16T01:00:123Z",
+	"errors": array/null 错误明细数组，成功或者无明细时省略 
+}
+
+###2. 分页返回时，接口中的"data"数据结构按照items,page,size,total组织，例如：
+{
+	"code": "SUCCESS",
+	"message": "OK",
+	"data": {
+		"items": array 当前页记录，无记录时为 [],
+		"page": 当前页码，从0开始,
+		"size": 每页容量，默认10,
+		"total": 符合筛选条件的总记录数
+	},
+	"traceId": "<traceId>",
+	"utcTs": "2026-12-16T01:00:123Z"
+}
+
+###3. 错误响应示例：
+{
+	"code": "VALIDATION_ERROR",
+	"message": "Please correct the highlighted fields",
+	"data": null,
+	"traceId": "<traceId>",
+	"utcTs": "2026-12-16T01:00:123Z",
+	"errors": [
+		{
+			"field": "name",
+			"code": "REQUIRED",
+			"message": "Name is required"
+		},
+		{
+			"field": "endDate",
+			"code": "INVALID_RANGE",
+			"message": "End date must not be earlier than start date"
+		}
+	]
+}
+
+## code 枚举定义：
+"SUCCESS": http code: 200, 201, 202; 含义： 请求成功
+"VALIDATION_ERROR": http code: 400; 含义： 请求格式/参数或者表单校验失败
+"UNAUTHORIZED": http code: 401; 含义： 未认证或者认证失效
+"FORBIDDEN": http code: 403; 含义： 无操作权限
+"RESOURCE_NOT_FOUND": http code: 404; 含义： 目标资源不存在
+"CONFLICT": http code: 409; 含义： 重复创建，版本冲突或者业务状态冲突
+"RATE_LIMITED": http code: 429; 含义： 请求被限流
+"INTERNAL_ERROR": http code: 500; 含义： 未预期的服务端异常
+"SERVICE_UNAVAILABLE": http code: 503; 含义： 服务暂时不可用
+
+## errors[].code 基础枚举值：
+"REQUIRED": 必填字段缺失
+"INVALID_TYPE": 数据类型不正确
+"INVALID_FORMAT": 格式不正确
+"INVALID_LENGTH": 字符串长度或集合元素超出限制
+"INVALID_RANGE": 数值，日期或字段间的范围关系不合法
+"INVALID_VALUE": 值不在允许集合内
+"DUPLICATE_VALUE": 请求内存在不允许的重复值
+
+
+## 通用约定：
+###文件下载，流式响应和"204"不套用JSON包装；客户端须兼容网关等组件返回的非标准错误响应。
+
